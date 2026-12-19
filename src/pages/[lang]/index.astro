@@ -415,9 +415,26 @@ const jsonLd = {
   }
   .about-photo {
     position: relative;
-    max-width: 36rem;
+    /* full-length photo: keep the whole figure inside one screen */
+    max-width: min(30rem, 46vh);
     justify-self: center;
     width: 100%;
+  }
+  /* soft floor shadow under the feet, so the cut-out stands on the page */
+  .about .about-photo :global(.portrait-frame) {
+    background: radial-gradient(
+        42% 2.6% at 50% 98.4%,
+        color-mix(in srgb, #000 22%, transparent),
+        transparent
+      )
+      no-repeat;
+  }
+  /* dark theme: black clothes need a faint light behind them */
+  :global(:root[data-theme='dark']) .about .about-photo :global(.portrait-frame) {
+    background:
+      radial-gradient(42% 2.6% at 50% 98.4%, rgb(0 0 0 / 0.6), transparent) no-repeat,
+      radial-gradient(50% 46% at 50% 44%, color-mix(in srgb, var(--fg) 11%, transparent), transparent 72%)
+        no-repeat;
   }
   .chips {
     list-style: none;
